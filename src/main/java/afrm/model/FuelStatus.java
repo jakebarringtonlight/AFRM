@@ -1,5 +1,5 @@
 package afrm.model;
-
+import afrm.config.Constants;
 public class FuelStatus {
    
     double currentFuelLevel;
@@ -29,10 +29,12 @@ public class FuelStatus {
     public FuelState checkFuelStatus(double remainingDistance, double cruiseSpeed, double fuelConsumptionRate, double maxFuelCapacity) {
 
         double remainingRequiredFuel = afrm.calc.FuelCalculator.calculateRequiredFuel(remainingDistance, cruiseSpeed, fuelConsumptionRate);
-        double reserveFuel = afrm.calc.FuelCalculator.calculateRequiredReserveFuel(remainingRequiredFuel);
-        double totalRequiredFuel = remainingRequiredFuel + reserveFuel;
         
-        
+        double predictedArrivalFuel = afrm.calc.FuelCalculator.calculatePredictedFuelOnArrival(currentFuelLevel, remainingDistance, cruiseSpeed, fuelConsumptionRate);
+
+        double minimumArrivalFuel = afrm.calc.FuelCalculator.calculateEstimatedFuelConsumption(Constants.MARGIN_LOW_FUEL_HOURS, fuelConsumptionRate);
+
+
         if (maxFuelCapacity < remainingRequiredFuel) {
          
             return FuelState.INSUFFICIENT_CAPACITY;
@@ -42,22 +44,14 @@ public class FuelStatus {
             return FuelState.CRITICAL;
         }
 
-        if (currentFuelLevel < 0.1 * maxFuelCapacity) {
-                return FuelState.CRITICAL;
+        if (predictedArrivalFuel < 0) {
+            return FuelState.CRITICAL;
         }
 
-        if (currentFuelLevel < remainingRequiredFuel + reserveFuel) {
+        if (predictedArrivalFuel < minimumArrivalFuel) {
             return FuelState.LOW;
         }
 
-        if (currentFuelLevel < 0.25 * maxFuelCapacity) {
-            return FuelState.LOW;
-        }
-
-        if (currentFuelLevel >= totalRequiredFuel) {
-            return FuelState.NORMAL;
-        }
-        
         return FuelState.NORMAL;
     }    
 

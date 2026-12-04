@@ -8,8 +8,8 @@ OBS-02 / 15.11.2026 / Documentation / Medium / Mismatch of scenario destination 
 
 OBS-03 / 15.11.2026 / Documentation / Low / Mismatched wording 'INSUFFICIENT_FUEL_CAPACITY' in report but code states 'INSUFFICIENT_CAPACITY' / Use code wording for consistency / Open
 
-OBS-04 / 15.11.2026 / Requirements / Medium / 5% reserve check is applied throughout the flight while it is supposedly a pre-flight check only / Review code and decide whether to align code with requirement or vice versa / Open
+OBS-04 / 15.11.2026 / Requirements / Medium / 5% reserve check is applied throughout the flight while it is supposedly a pre-flight check only / Review code and decide whether to align code with requirement or vice versa / In Review
 
 OBS-05 / 15.11.2026 / Process / Low / Git commits do not use consistent formatting or clear description of changes / Process implementation to ensure consistency and clarity / Open
 
-OBS-06 / 04.12.2026 / Code / Low / Redundant code in FuelStatus line 61 can never be reached thanks to if statement before. / Removal of redundant code / Open
+OBS-06 / 04.12.2026 / Code / Low / Redundant code in FuelStatus line 61 can never be reached thanks to if statement before. / Removal of redundant code / In Review
