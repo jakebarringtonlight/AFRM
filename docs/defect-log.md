@@ -4,7 +4,7 @@ ID / Date / Type / Severity / Description / Solution / Status
 
 OBS-01 / 15.11.2026 / Configuration / Medium / 'target/' (compiled classes) was tracked in Git so every build dirtied the working tree / Untracked and added to '.gitignore' in 'v1.1.0-baseline' / Closed
 
-OBS-02 / 15.11.2026 / Documentation / Medium / Mismatch of scenario destination SYD in FlightSimData but SNG in report / 10,600km matches distance to SNG so FlightSimData needs changing from SYD to SNG / Open 
+OBS-02 / 15.11.2026 / Documentation / Medium / Mismatch of scenario destination SYD in FlightSimData but SNG in report / 10,600km matches distance to SNG so FlightSimData needs changing from SYD to SNG / Open
 
 OBS-03 / 15.11.2026 / Documentation / Low / Mismatched wording 'INSUFFICIENT_FUEL_CAPACITY' in report but code states 'INSUFFICIENT_CAPACITY' / Use code wording for consistency / Open
 
