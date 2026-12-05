@@ -4,8 +4,6 @@ package afrm;
 import afrm.config.Data;
 import afrm.model.AircraftModel;
 import afrm.model.FlightPlan;
-import afrm.model.FlightSnapshot;
-import afrm.model.FuelState;
 import afrm.model.FuelStatus;
 import afrm.sim.FlightSimData;
 import afrm.sim.FlightSimData.EventType;

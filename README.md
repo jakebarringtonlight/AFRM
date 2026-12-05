@@ -7,6 +7,7 @@ OpenJDK / 25.0.2
 Apache Maven / 3.9.12
 JUnit / 5.13.4
 Maven Surefire / 3.5.3
+JaCoCo / 0.8.14
 
 # Build, test, run
 
@@ -18,7 +19,7 @@ mvn clean test
 mvn clean package
 
 # Run the scenarios in sequence.
-java -jar target/afrm-1.1.0.jar
+java -jar target/afrm-1.2.0.jar
 ```
 
 # Scenarios
