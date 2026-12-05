@@ -29,6 +29,14 @@ public final class FuelCalculator {
         return flightTime * consumptionRate;
     }
 
+    // Calculate the predicted fuel on arrival in kilograms given the current fuel level in kilograms, distance in kilometers, cruise speed in kilometers per hour, and fuel consumption rate in kilograms per hour.
+    public static double calculatePredictedFuelOnArrival(
+        double currentFuelLevel,
+        double remainingDistance,
+        double cruiseSpeed,
+        double consumptionRate) {
+            return currentFuelLevel - calculateRequiredFuel(remainingDistance, cruiseSpeed, consumptionRate);
+        }
 
     // Calculate the required reserve fuel in kilograms given the required fuel in kilograms.
     public static double calculateRequiredReserveFuel(double requiredFuel) {

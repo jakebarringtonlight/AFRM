@@ -37,11 +37,12 @@ public class FlightSimData {
         new FlightScenario("leak",
             AIRCRAFT_MODEL, new FlightPlan("BRS", "JFK", 3380.0),
             17000.0,
-            List.of(new Event(1.5, EventType.EXTRA_BURN_KG_PER_HOUR, 2400.0))),
+            List.of(new Event(1.5, EventType.EXTRA_BURN_KG_PER_HOUR, 1900.0),
+                    new Event(3.0, EventType.EXTRA_BURN_KG_PER_HOUR, 1000.0))),
 
         new FlightScenario("tight",
             AIRCRAFT_MODEL, new FlightPlan("BRS", "MCO", 3900.0),
-            18500.0, List.of(new Event(0.0, EventType.HEADWIND_KMH, 180.0))),
+            15900.0, List.of(new Event(0.0, EventType.HEADWIND_KMH, 180.0))),
 
         new FlightScenario("infeasible",
             AIRCRAFT_MODEL, new FlightPlan("BRS", "SYD", 10600.0),
