@@ -8,7 +8,6 @@ Apache Maven / 3.9.12
 JUnit / 5.13.4
 Maven Surefire / 3.5.3
 
-
 # Build, test, run
 
 ```bash
@@ -26,10 +25,9 @@ java -jar target/afrm-1.1.0.jar
 ID / Route / Initial Fuel (kg) / Distance (km) / Event
 normal / BRS to JFK / 17000 / 3380 / Not Applicable
 headwind / BRS to JFK / 17000 / 3380 / 200 kmh headwind.
-leak / BRS to JFK / 17000 / 3380 / +2400 kgh burn at 1.5 hours. 
-tight / BRS to MCO / 18500 / 3900 /  180 kmh headwind.
+leak / BRS to JFK / 17000 / 3380 / +1900 kgh burn at 1.5 hours, +1000kgh burn at 3.0 hours
+tight / BRS to MCO / 15900 / 3900 /  180 kmh headwind.
 infeasible / BRS to SYD / 19000 / 10600 / Not Applicable
-
 
 # Version history
 

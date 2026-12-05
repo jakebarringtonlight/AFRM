@@ -14,4 +14,5 @@ public final class Constants{
     public static final double RESERVE_FRACTION = 0.05;
 
     public static final double MARGIN_LOW_FUEL_HOURS = 0.5;
+    public static final double MARGIN_CRITICAL_FUEL_HOURS = 0.25;
 }

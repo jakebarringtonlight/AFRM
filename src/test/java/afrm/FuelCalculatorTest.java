@@ -34,7 +34,7 @@ class FuelCalculatorTest {
     }
 
     @Test
-    void calculateRequiredFuelAppliesMultiplier() {
+    void calculateRequiredFuelReturnsCorrectValue() {
         double result = FuelCalculator.calculateRequiredFuel(1000, 500, 1000);
         assertEquals(2000, result);
     }
@@ -51,7 +51,7 @@ class FuelCalculatorTest {
         assertEquals(0, result);
     }
 
-        @Test
+    @Test
     void calculateFlightTimeReturnsZeroForNegativeSpeed() {
         assertEquals(0, FuelCalculator.calculateFlightTime(1000, -500));
     }
@@ -96,5 +96,15 @@ class FuelCalculatorTest {
     void calculateRemainingRangeReturnsZeroForInvalidInputs() {
         assertEquals(0, FuelCalculator.calculateRemainingRange(5000, 0, 500));
         assertEquals(0, FuelCalculator.calculateRemainingRange(5000, 2500, 0));
+    }
+    @Test
+    void calculatePredictedArrivalFuelReturnsSurplusOrShortfall() {
+        assertEquals(1000, FuelCalculator.calculatePredictedFuelOnArrival(6000, 5000, 1000, 1000));
+        assertEquals(-1000, FuelCalculator.calculatePredictedFuelOnArrival(4000, 5000, 1000, 1000));
+    }
+
+    @Test
+    void calculatePredictedArrivalFuelIgnoresInvalidDistance() {
+        assertEquals(6000, FuelCalculator.calculatePredictedFuelOnArrival(6000, 0, 1000, 1000));
     }
 }

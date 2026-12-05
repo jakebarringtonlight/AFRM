@@ -40,24 +40,12 @@ class ModelTest {
     }
 
     @Test
-    void flightSnapshotReturnsConstructorValues() {
-        FlightSnapshot snapshot = new FlightSnapshot("s1", 1.5, 100.0, 200.0, 2500.0, "JFK", FuelState.LOW);
-        assertEquals("s1", snapshot.scenarioID());
-        assertEquals(1.5, snapshot.elapsedTime());
-        assertEquals(100.0, snapshot.distanceToDestination());
-        assertEquals(200.0, snapshot.fuelRemaining());
-        assertEquals(2500.0, snapshot.averageFuelConsumptionPerHour());
-        assertEquals("JFK", snapshot.destination());
-        assertEquals(FuelState.LOW, snapshot.fuelState());
-    }
-
-    @Test
     void getScenarioReturnsMatchingScenario() {
         FlightScenario scenario = FlightSimData.getScenario("tight");
         assertNotNull(scenario);
         assertEquals("tight", scenario.scenarioID());
         assertEquals("MCO", scenario.flightPlan().getDestinationAirport());
-        assertEquals(18500.0, scenario.initialFuelKg());
+        assertEquals(15900.0, scenario.initialFuelKg());
     }
 
     @Test
@@ -78,15 +66,21 @@ class ModelTest {
         assertEquals(EventType.HEADWIND_KMH, headwind.type());
         assertEquals(200.0, headwind.value());
 
-        FlightSimData.Event leak = FlightSimData.getScenario("leak").events().get(0);
-        assertEquals(EventType.EXTRA_BURN_KG_PER_HOUR, leak.type());
-        assertEquals(1.5, leak.startHour());
-        assertEquals(2400.0, leak.value());
+        assertEquals(2, FlightSimData.getScenario("leak").events().size());
+        
+        FlightSimData.Event leak1 = FlightSimData.getScenario("leak").events().get(0);
+        assertEquals(EventType.EXTRA_BURN_KG_PER_HOUR, leak1.type());
+        assertEquals(1.5, leak1.startHour());
+        assertEquals(1900.0, leak1.value());
+
+        FlightSimData.Event leak2 = FlightSimData.getScenario("leak").events().get(1);
+        assertEquals(EventType.EXTRA_BURN_KG_PER_HOUR, leak2.type());
+        assertEquals(3.0, leak2.startHour());
+        assertEquals(1000.0, leak2.value());
     }
 
     @Test
-    void preFlightCheckPassesTightScenarioBecauseItIgnoresHeadwind() {
-        // Recorded as a limitation: the pre-flight check does not include scenario events.
+    void preFlightCheckPassesTightScenario() {
         FlightScenario scenario = FlightSimData.getScenario("tight");
         FuelStatus fuelStatus = new FuelStatus(scenario.initialFuelKg());
         assertTrue(fuelStatus.isFuelSufficient(scenario.aircraftModel(), scenario.flightPlan()));

@@ -34,17 +34,14 @@ public class FuelStatus {
 
         double minimumArrivalFuel = afrm.calc.FuelCalculator.calculateEstimatedFuelConsumption(Constants.MARGIN_LOW_FUEL_HOURS, fuelConsumptionRate);
 
+        double criticalArrivalFuel = afrm.calc.FuelCalculator.calculateEstimatedFuelConsumption(Constants.MARGIN_CRITICAL_FUEL_HOURS, fuelConsumptionRate);
 
         if (maxFuelCapacity < remainingRequiredFuel) {
          
             return FuelState.INSUFFICIENT_CAPACITY;
         }
 
-        if (currentFuelLevel < remainingRequiredFuel) {
-            return FuelState.CRITICAL;
-        }
-
-        if (predictedArrivalFuel < 0) {
+        if (predictedArrivalFuel < criticalArrivalFuel) {
             return FuelState.CRITICAL;
         }
 
