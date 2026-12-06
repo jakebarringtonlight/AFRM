@@ -1,5 +1,5 @@
 # AFRM
-Aircraft Fuel Range Monitoring system prototype for Assignment 1 of Aerospace Application Development module.
+Aircraft Fuel and Range Management system prototype for Assignment 1 of Aerospace Application Development module.
 
 # Tools / Versions
 
